@@ -54,7 +54,7 @@ public class ParticleInit {
             return ParticleDust.DustData.streamCodec(this);
         }
     });
-    public static final FabricDeferredRegister.Entry<ParticleType<ParticleRing.RingData>> RING = PARTICLES.register("ring", () -> new ParticleType<>(false) {
+    public static final FabricDeferredRegister.Entry<ParticleType<ParticleRing.RingData>> RING = PARTICLES.register("ring", () -> new ParticleType<>(true) {
         public MapCodec<ParticleRing.RingData> codec() {
             return ParticleRing.RingData.codec(this);
         }
@@ -63,7 +63,7 @@ public class ParticleInit {
             return ParticleRing.RingData.streamCodec(this);
         }
     });
-    public static final FabricDeferredRegister.Entry<ParticleType<ParticleRing.RingData>> BIG_RING = PARTICLES.register("big_ring", () -> new ParticleType<>(false) {
+    public static final FabricDeferredRegister.Entry<ParticleType<ParticleRing.RingData>> BIG_RING = PARTICLES.register("big_ring", () -> new ParticleType<>(true) {
         public MapCodec<ParticleRing.RingData> codec() {
             return ParticleRing.RingData.codec(this);
         }
@@ -74,7 +74,7 @@ public class ParticleInit {
     });
     // RADIAL_OPACITY_RING was referenced by RegisterHandler (event.registerSpriteSet) but its registration was
     // missing from this file - added here following the exact same RING/BIG_RING pattern (same RingData codec).
-    public static final FabricDeferredRegister.Entry<ParticleType<ParticleRing.RingData>> RADIAL_OPACITY_RING = PARTICLES.register("radial_opacity_ring", () -> new ParticleType<>(false) {
+    public static final FabricDeferredRegister.Entry<ParticleType<ParticleRing.RingData>> RADIAL_OPACITY_RING = PARTICLES.register("radial_opacity_ring", () -> new ParticleType<>(true) {
         public MapCodec<ParticleRing.RingData> codec() {
             return ParticleRing.RingData.codec(this);
         }

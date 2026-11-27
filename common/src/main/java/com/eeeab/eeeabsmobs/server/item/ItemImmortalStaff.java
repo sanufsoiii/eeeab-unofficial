@@ -2,6 +2,7 @@ package com.eeeab.eeeabsmobs.server.item;
 
 import com.eeeab.eeeabsmobs.client.particle.util.ModParticleUtils;
 import com.eeeab.eeeabsmobs.server.entity.effect.projectile.EntityShamanBomb;
+import com.eeeab.eeeabsmobs.server.handler.ModConfigHandler;
 import com.eeeab.eeeabsmobs.server.util.TranslateUtils;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -30,7 +31,7 @@ public class ItemImmortalStaff extends Item {
             if (player.getCooldowns().isOnCooldown(this)) {
                 return;
             }
-            player.getCooldowns().addCooldown(this, 60);
+            player.getCooldowns().addCooldown(this, (int) (ModConfigHandler.COMMON.items.immortalStaffConfig1.get() * 20));
         }
         InteractionHand hand = entity.getUsedItemHand();
         if (!level.isClientSide) {
@@ -74,9 +75,7 @@ public class ItemImmortalStaff extends Item {
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flagIn) {
         super.appendHoverText(stack, context, tooltip, flagIn);
-        //ModConfigHandler.Item item = ModConfigHandler.COMMON.items;
-        //if (TranslateUtils.SHOW_ITEM_CD) tooltip.add(TranslateUtils.itemCoolTime(item.immortalStaffConfig1.get()));
-        if (TranslateUtils.SHOW_ITEM_CD) tooltip.add(TranslateUtils.itemCoolTime(3));
+        if (TranslateUtils.SHOW_ITEM_CD) tooltip.add(TranslateUtils.itemCoolTime(ModConfigHandler.COMMON.items.immortalStaffConfig1.get()));
         tooltip.add(TranslateUtils.simpleItemText(this.getDescriptionId()));
     }
 

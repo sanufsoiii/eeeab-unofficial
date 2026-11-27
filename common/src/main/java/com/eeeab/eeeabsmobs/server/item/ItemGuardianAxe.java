@@ -89,7 +89,7 @@ public class ItemGuardianAxe extends AxeItem implements ConfigurableItem, IUnbre
                     player.level().addFreshEntity(blade);
                 }
             }
-            player.getCooldowns().addCooldown(this, (int) (ModConfigHandler.COMMON.items.doomboltAxeConfig.get() * 20));
+            player.getCooldowns().addCooldown(this, (int) (ModConfigHandler.COMMON.items.guardianAxeConfig.get() * 20));
             return InteractionResultHolder.sidedSuccess(itemStack, level.isClientSide);
         }
         return InteractionResultHolder.fail(itemStack);
@@ -116,7 +116,7 @@ public class ItemGuardianAxe extends AxeItem implements ConfigurableItem, IUnbre
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flagIn) {
         super.appendHoverText(stack, context, tooltip, flagIn);
-        if (TranslateUtils.SHOW_ITEM_CD) tooltip.add(TranslateUtils.itemCoolTime(ModConfigHandler.COMMON.items.doomboltAxeConfig.get()));
+        if (TranslateUtils.SHOW_ITEM_CD) tooltip.add(TranslateUtils.itemCoolTime(ModConfigHandler.COMMON.items.guardianAxeConfig.get()));
         //int i = (int) (SweepingEdgeEnchantment.getSweepingDamageRatio(ModConfigHandler.COMMON.items.judgmentAxeConfig1.get()) * 100);
         //扫荡边缘附魔的伤害比例公式：1 - 1/(level+1)，SweepingEdgeEnchantment类在1.21.1中已移除(附魔不再是可继承子类)，故内联该公式
         int i = (int) ((1.0F - 1.0F / (1 + 1.0F)) * 100);
@@ -133,8 +133,8 @@ public class ItemGuardianAxe extends AxeItem implements ConfigurableItem, IUnbre
 
     private static ItemAttributeModifiers buildDefaultAttributes() {
         return ItemAttributeModifiers.builder()
-                .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, ModConfigHandler.COMMON.items.doomboltAxe.attackDamageValue - 1D, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
-                .add(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, ModConfigHandler.COMMON.items.doomboltAxe.attackSpeedValue - 4D, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+                .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, ModConfigHandler.COMMON.items.guardianAxe.attackDamage.get() - 1D, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+                .add(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, ModConfigHandler.COMMON.items.guardianAxe.attackSpeed.get() - 4D, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
                 .add(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(ResourceLocation.fromNamespaceAndPath(EEEABMobs.MOD_ID, "guardian_axe_knockback_resistance"), 0.1D, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
                 .build();
     }

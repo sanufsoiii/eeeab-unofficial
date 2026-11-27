@@ -228,13 +228,24 @@ public class LightningBolt {
         }
 
         public LightningBolt build(Vec3 start, Vec3 end, RandomSource random) {
-            this.boltData.start = start;
-            this.boltData.end = end;
-            if (this.boltData.segments <= 0) {
-                this.boltData.segments = (int) Math.sqrt(start.distanceTo(end) * 100);
+            LightningBolt bolt = new LightningBolt();
+            bolt.segments = this.boltData.segments;
+            bolt.count = this.boltData.count;
+            bolt.size = this.boltData.size;
+            bolt.lifespan = this.boltData.lifespan;
+            bolt.consecutive = this.boltData.consecutive;
+            bolt.spawnDelay = this.boltData.spawnDelay;
+            bolt.parallelNoise = this.boltData.parallelNoise;
+            bolt.spreadFactor = this.boltData.spreadFactor;
+            bolt.color = this.boltData.color;
+            bolt.fadeFunction = this.boltData.fadeFunction;
+            bolt.start = start;
+            bolt.end = end;
+            if (bolt.segments <= 0) {
+                bolt.segments = (int) Math.sqrt(start.distanceTo(end) * 100);
             }
-            this.boltData.random = random;
-            return this.boltData;
+            bolt.random = random;
+            return bolt;
         }
     }
 }

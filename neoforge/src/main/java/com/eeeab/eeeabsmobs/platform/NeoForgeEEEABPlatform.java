@@ -32,11 +32,19 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
+import com.eeeab.eeeabsmobs.client.particle.*;
+import com.eeeab.eeeabsmobs.client.particle.lib.AdvancedBlockParticle;
+import com.eeeab.eeeabsmobs.client.particle.lib.AdvancedParticleBase;
+import com.eeeab.eeeabsmobs.client.particle.lib.ParticleRibbon;
+import com.eeeab.eeeabsmobs.server.init.ParticleInit;
+import net.minecraft.client.particle.FlameParticle;
+import net.minecraft.client.particle.TerrainParticle;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import org.jetbrains.annotations.Nullable;
@@ -246,6 +254,48 @@ public class NeoForgeEEEABPlatform implements EEEABPlatform {
             MOD_BUS.addListener((RegisterClientReloadListenersEvent event) ->
                     event.registerReloadListener(new BossBarTexReloadListener())
             );
+        }
+    }
+
+    @Override
+    public void registerParticleProviders() {
+        if (MOD_BUS != null) {
+            MOD_BUS.addListener((RegisterParticleProvidersEvent event) -> {
+                event.registerSpriteSet(ParticleInit.SPELL_CASTING.get(), AdvancedParticleBase.Factory::new);
+                event.registerSpriteSet(ParticleInit.ADV_ORB.get(), AdvancedParticleBase.Factory::new);
+                event.registerSpriteSet(ParticleInit.GLOW.get(), AdvancedParticleBase.Factory::new);
+                event.registerSpriteSet(ParticleInit.ADV_RING.get(), AdvancedParticleBase.Factory::new);
+                event.registerSpriteSet(ParticleInit.ADV_RING2.get(), AdvancedParticleBase.Factory::new);
+                event.registerSpriteSet(ParticleInit.ADV_RING3.get(), AdvancedParticleBase.Factory::new);
+                event.registerSpriteSet(ParticleInit.CRIMSON.get(), AdvancedParticleBase.Factory::new);
+                event.registerSpriteSet(ParticleInit.CRIMSON_EYE.get(), AdvancedParticleBase.Factory::new);
+                event.registerSpriteSet(ParticleInit.STRIP_SOUL_FIRE.get(), AdvancedParticleBase.Factory::new);
+                event.registerSpriteSet(ParticleInit.CROSS_FLASH.get(), AdvancedParticleBase.Factory::new);
+                event.registerSpriteSet(ParticleInit.VORTEX.get(), AdvancedParticleBase.Factory::new);
+                event.registerSpriteSet(ParticleInit.CRIT_RING.get(), AdvancedParticleBase.Factory::new);
+                event.registerSpriteSet(ParticleInit.THUMP_RING.get(), AdvancedParticleBase.Factory::new);
+                event.registerSpriteSet(ParticleInit.PUNCTURED_AIR_RING.get(), AdvancedParticleBase.Factory::new);
+                event.registerSpriteSet(ParticleInit.SURGE.get(), AdvancedParticleBase.Factory::new);
+                event.registerSpriteSet(ParticleInit.SPARK.get(), AdvancedParticleBase.Factory::new);
+                event.registerSpriteSet(ParticleInit.FLAT_RIBBON.get(), ParticleRibbon.Factory::new);
+                event.registerSpriteSet(ParticleInit.BLOCK.get(), AdvancedBlockParticle.Factory::new);
+                event.registerSpriteSet(ParticleInit.DUST.get(), ParticleDust.Factory::new);
+                event.registerSpriteSet(ParticleInit.ORB.get(), ParticleOrb.Factory::new);
+                event.registerSpriteSet(ParticleInit.GUARDIAN_SPARK.get(), ParticleGuardianSpark.Factory::new);
+                event.registerSpriteSet(ParticleInit.HIT_CUT.get(), ParticleHitCut.Factory::new);
+                event.registerSpriteSet(ParticleInit.POISON.get(), ParticlePoison.Factory::new);
+                event.registerSpriteSet(ParticleInit.WARLOCK_HEAL.get(), FlameParticle.Provider::new);
+                event.registerSpriteSet(ParticleInit.IMMORTAL_EXPLOSION.get(), ParticleImmortalExplosion.Factory::new);
+                event.registerSpriteSet(ParticleInit.BLAZE_EXPLOSION.get(), ParticleLastingExplosion.Factory::new);
+                event.registerSpriteSet(ParticleInit.VOLT_EXPLOSION.get(), ParticleLastingExplosion.Factory::new);
+                event.registerSpriteSet(ParticleInit.RING.get(), ParticleRing.Factory::new);
+                event.registerSpriteSet(ParticleInit.BIG_RING.get(), ParticleRing.Factory::new);
+                event.registerSpriteSet(ParticleInit.RADIAL_OPACITY_RING.get(), ParticleRing.Factory::new);
+                event.registerSpecial(ParticleInit.BLAZE_EXPLOSION_EMITTER.get(), new ParticleBlazeExplosionSeed.Factory());
+                event.registerSpecial(ParticleInit.VOLT_EXPLOSION_EMITTER.get(), new ParticleVoltExplosionSeed.Factory());
+                event.registerSpecial(ParticleInit.CUSTOM_BLOCK.get(), new TerrainParticle.Provider());
+                com.eeeab.eeeabsmobs.EEEABMobs.LOGGER.info("[EEEABMobs-NeoForge] Registered 33 custom particle providers");
+            });
         }
     }
 

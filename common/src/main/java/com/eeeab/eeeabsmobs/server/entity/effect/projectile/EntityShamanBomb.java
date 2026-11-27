@@ -189,8 +189,7 @@ public class EntityShamanBomb extends AbstractHurtingProjectile implements IEnti
     }
 
     public float getDamage() {
-        //if (this.getOwner() instanceof Player) return ModConfigHandler.COMMON.items.immortalStaffConfig2.get().floatValue();
-        if (this.getOwner() instanceof Player) return 8F;
+        if (this.getOwner() instanceof Player) return ModConfigHandler.COMMON.items.immortalStaffConfig2.get().floatValue();
         return ModConfigHandler.COMMON.mobs.immortals.immortalShaman.shamanBomb.damage.get().floatValue();
     }
 

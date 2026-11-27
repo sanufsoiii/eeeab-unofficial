@@ -36,5 +36,7 @@ public interface EEEABPlatform {
 
     void registerClientReloadListener();
 
+    void registerParticleProviders();
+
     EEEABNetwork getNetwork();
 }

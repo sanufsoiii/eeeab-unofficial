@@ -30,7 +30,7 @@ public class ItemChainsword extends SwordItem implements ConfigurableItem, Slidi
         // into the item's default template once, at construction (same approach as ItemImmortalSword/
         // ItemNetherworldKatana elsewhere in this package). Config values are read here at mod init.
         super(tier, properties.component(DataComponents.ATTRIBUTE_MODIFIERS, buildDefaultAttributes()));
-        this.damage = (float) ModConfigHandler.COMMON.items.chainsword.attackDamageValue;
+        this.damage = ModConfigHandler.COMMON.items.chainsword.attackDamage.get().floatValue();
         this.defaultModifiers = this.creatAttributesFromConfig();
     }
 
@@ -46,8 +46,8 @@ public class ItemChainsword extends SwordItem implements ConfigurableItem, Slidi
 
     private static ItemAttributeModifiers buildDefaultAttributes() {
         return ItemAttributeModifiers.builder()
-                .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, ModConfigHandler.COMMON.items.chainsword.attackDamageValue - 1D, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
-                .add(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, ModConfigHandler.COMMON.items.chainsword.attackSpeedValue - 4D, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+                .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, ModConfigHandler.COMMON.items.chainsword.attackDamage.get() - 1D, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+                .add(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, ModConfigHandler.COMMON.items.chainsword.attackSpeed.get() - 4D, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
                 .add(Attributes.ENTITY_INTERACTION_RANGE, new AttributeModifier(ResourceLocation.fromNamespaceAndPath(EEEABMobs.MOD_ID, "chainsword_entity_reach"), 1D, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
                 .build();
     }

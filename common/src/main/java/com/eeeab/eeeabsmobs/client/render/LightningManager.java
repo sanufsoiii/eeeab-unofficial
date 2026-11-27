@@ -54,6 +54,9 @@ public class LightningManager {
                 iter.remove();
             }
         }
+        if (bufferSource instanceof MultiBufferSource.BufferSource bs) {
+            bs.endBatch(RenderType.lightning());
+        }
     }
 
     /**

@@ -161,6 +161,24 @@ public final class ModConfigHandler {
                 builder.pop();
             }
             {
+                builder.push("Guardian Battleaxe");
+                guardianAxeConfig = itemCD(3D);
+                guardianAxe = new ToolConfig(15D, 0.9D);
+                builder.pop();
+            }
+            {
+                builder.push("Netherworld Katana");
+                netherworldKatana = new ToolConfig(14D, 1.4D);
+                builder.pop();
+            }
+            {
+                builder.push("Immortal Staff");
+                immortalStaffConfig1 = itemCD(3D);
+                immortalStaffConfig2 = builder.translation(getTranslationKey("projectile_damage"))
+                        .defineInRange("Set Projectile Damage", 8D, 1D, Float.MAX_VALUE);
+                builder.pop();
+            }
+            {
                 builder.push("Guardian Core");
                 guardianCoreConfig1 = builder.translation(getTranslationKey("attack_radius"))
                         .defineInRange("Set Attack Radius", 16D, 1D, 64D);
@@ -180,21 +198,6 @@ public final class ModConfigHandler {
                 busterGauntlet = new ToolConfig(8D, 1.6D);
                 builder.pop();
             }
-            //{
-            //    builder.push("Ghost Warrior Series");
-            //    ghostWarriorSeriesConfig1 = builder.comment("If set to 'True' armor or weapon will be depleted")
-            //            .translation(getTranslationKey("series_depleted"))
-            //            .define("Enable Armor Or Weapon Can Be Depleted", false);
-            //    netherworldKatana = new ToolConfig(14D, 1.4D);
-            //    builder.pop();
-            //}
-            //{
-            //    builder.push("Immortal Staff");
-            //    immortalStaffConfig1 = itemCD(3D);
-            //    immortalStaffConfig2 = builder.translation(getTranslationKey("projectile_damage"))
-            //            .defineInRange("Set Projectile Damage", 8D, 1D, Float.MAX_VALUE);
-            //    builder.pop();
-            //}
             builder.pop();
             builder.push("Accessories");
             {
@@ -226,10 +229,11 @@ public final class ModConfigHandler {
         public final ConfigValue<Double> guardianCoreConfig1;
         public final ConfigValue<Boolean> guardianCoreConfig2;
         public final AttributeConfig guardianLaser;
-        //public final ConfigValue<Double> immortalStaffConfig1;
-        //public final ConfigValue<Double> immortalStaffConfig2;
-        //public final ConfigValue<Boolean> ghostWarriorSeriesConfig1;
-        //public final ToolConfig netherworldKatana;
+        public final ConfigValue<Double> guardianAxeConfig;
+        public final ToolConfig guardianAxe;
+        public final ToolConfig netherworldKatana;
+        public final ConfigValue<Double> immortalStaffConfig1;
+        public final ConfigValue<Double> immortalStaffConfig2;
 
         private static ConfigValue<Double> itemCD(double defaultCD) {
             String CDComment = "Set item cool down time after player on use (in seconds)";
@@ -764,8 +768,6 @@ public final class ModConfigHandler {
     //通用物品配置
     public static class ToolConfig {
         ToolConfig(double d0, double d1) {
-            attackSpeedValue = d1;
-            attackDamageValue = d0;
             this.attackDamage = COMMON_BUILDER.comment("Set tool attack damage(Restart required)")
                     .translation(getTranslationKey("tool_damage")).defineInRange("Attack Damage", d0, 0D, Float.MAX_VALUE);
             this.attackSpeed = COMMON_BUILDER.comment("Set tool attack speed(Restart required)")
@@ -774,9 +776,6 @@ public final class ModConfigHandler {
 
         public final ConfigValue<Double> attackDamage;
         public final ConfigValue<Double> attackSpeed;
-
-        public double attackDamageValue;
-        public double attackSpeedValue;
     }
 
     /* ↓↓↓ 客户端配置 ↓↓↓ */

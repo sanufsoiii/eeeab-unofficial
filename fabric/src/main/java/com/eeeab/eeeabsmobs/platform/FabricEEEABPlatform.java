@@ -11,7 +11,12 @@ import com.eeeab.eeeabsmobs.server.handler.ClientEventHandler;
 import com.eeeab.eeeabsmobs.server.init.AttributeInit;
 import com.eeeab.eeeabsmobs.server.init.ItemInit;
 import com.eeeab.eeeabsmobs.server.init.PotionInit;
+import com.eeeab.eeeabsmobs.client.particle.*;
+import com.eeeab.eeeabsmobs.client.particle.lib.*;
+import com.eeeab.eeeabsmobs.server.init.ParticleInit;
 import com.eeeab.eeeabsmobs.server.util.ModResourceKey;
+import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
+import net.minecraft.client.particle.FlameParticle;
 import com.google.common.collect.ImmutableMap;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.serialization.Codec;
@@ -240,6 +245,45 @@ public class FabricEEEABPlatform implements EEEABPlatform {
                 return delegate.reload(barrier, resourceManager, prepareProfiler, applyProfiler, backgroundExecutor, gameExecutor);
             }
         });
+    }
+
+    @Override
+    public void registerParticleProviders() {
+        ParticleFactoryRegistry registry = ParticleFactoryRegistry.getInstance();
+        registry.register(ParticleInit.SPELL_CASTING.get(), AdvancedParticleBase.Factory::new);
+        registry.register(ParticleInit.ADV_ORB.get(), AdvancedParticleBase.Factory::new);
+        registry.register(ParticleInit.GLOW.get(), AdvancedParticleBase.Factory::new);
+        registry.register(ParticleInit.ADV_RING.get(), AdvancedParticleBase.Factory::new);
+        registry.register(ParticleInit.ADV_RING2.get(), AdvancedParticleBase.Factory::new);
+        registry.register(ParticleInit.ADV_RING3.get(), AdvancedParticleBase.Factory::new);
+        registry.register(ParticleInit.CRIMSON.get(), AdvancedParticleBase.Factory::new);
+        registry.register(ParticleInit.CRIMSON_EYE.get(), AdvancedParticleBase.Factory::new);
+        registry.register(ParticleInit.STRIP_SOUL_FIRE.get(), AdvancedParticleBase.Factory::new);
+        registry.register(ParticleInit.CROSS_FLASH.get(), AdvancedParticleBase.Factory::new);
+        registry.register(ParticleInit.VORTEX.get(), AdvancedParticleBase.Factory::new);
+        registry.register(ParticleInit.CRIT_RING.get(), AdvancedParticleBase.Factory::new);
+        registry.register(ParticleInit.THUMP_RING.get(), AdvancedParticleBase.Factory::new);
+        registry.register(ParticleInit.PUNCTURED_AIR_RING.get(), AdvancedParticleBase.Factory::new);
+        registry.register(ParticleInit.SURGE.get(), AdvancedParticleBase.Factory::new);
+        registry.register(ParticleInit.SPARK.get(), AdvancedParticleBase.Factory::new);
+        registry.register(ParticleInit.FLAT_RIBBON.get(), ParticleRibbon.Factory::new);
+        registry.register(ParticleInit.BLOCK.get(), AdvancedBlockParticle.Factory::new);
+        registry.register(ParticleInit.DUST.get(), ParticleDust.Factory::new);
+        registry.register(ParticleInit.ORB.get(), ParticleOrb.Factory::new);
+        registry.register(ParticleInit.GUARDIAN_SPARK.get(), ParticleGuardianSpark.Factory::new);
+        registry.register(ParticleInit.HIT_CUT.get(), ParticleHitCut.Factory::new);
+        registry.register(ParticleInit.POISON.get(), ParticlePoison.Factory::new);
+        registry.register(ParticleInit.WARLOCK_HEAL.get(), FlameParticle.Provider::new);
+        registry.register(ParticleInit.IMMORTAL_EXPLOSION.get(), ParticleImmortalExplosion.Factory::new);
+        registry.register(ParticleInit.BLAZE_EXPLOSION.get(), ParticleLastingExplosion.Factory::new);
+        registry.register(ParticleInit.VOLT_EXPLOSION.get(), ParticleLastingExplosion.Factory::new);
+        registry.register(ParticleInit.RING.get(), ParticleRing.Factory::new);
+        registry.register(ParticleInit.BIG_RING.get(), ParticleRing.Factory::new);
+        registry.register(ParticleInit.RADIAL_OPACITY_RING.get(), ParticleRing.Factory::new);
+        registry.register(ParticleInit.BLAZE_EXPLOSION_EMITTER.get(), new ParticleBlazeExplosionSeed.Factory());
+        registry.register(ParticleInit.VOLT_EXPLOSION_EMITTER.get(), new ParticleVoltExplosionSeed.Factory());
+        registry.register(ParticleInit.CUSTOM_BLOCK.get(), new net.minecraft.client.particle.TerrainParticle.Provider());
+        com.eeeab.eeeabsmobs.EEEABMobs.LOGGER.info("[EEEABMobs-Fabric] Registered 33 custom particle providers");
     }
 
     @Override

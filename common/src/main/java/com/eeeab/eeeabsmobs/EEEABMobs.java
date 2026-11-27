@@ -41,9 +41,9 @@ public class EEEABMobs {
 
         SoundInit.register(null);
         ParticleInit.register(null);
+        AttributeInit.register(null);
         EffectInit.register(null);
         PotionInit.register(null);
-        AttributeInit.register(null);
         BlockInit.register(null);
         BlockEntityInit.register(null);
         EntityInit.register(null);

@@ -99,7 +99,8 @@ public class EntityThrownDoomboltAxe extends AbstractArrow implements IEntity {
                 }
                 ++this.clientSideReturnTridentTickCount;
             }
-        } else if (this.level().isClientSide && !this.inGround) {
+        }
+        if (this.level().isClientSide && !this.inGround) {
             Vec3 motion = this.getDeltaMovement();
             if (motion.lengthSqr() > 1e-4) {
                 double x = this.getX();
@@ -108,8 +109,8 @@ public class EntityThrownDoomboltAxe extends AbstractArrow implements IEntity {
                 Vec3 dir = motion.normalize();
                 float yaw = (float) Math.atan2(dir.x, dir.z);
                 float pitch = (float) -Math.asin(dir.y);
-                this.level().addParticle(new ParticleRing.RingData(yaw, pitch, 4, 0.8f, 0.8f, 0.9f,
-                        0.5F, 50f, false, ParticleRing.EnumRingBehavior.GROW), x, y, z, 0, 0, 0
+                this.level().addParticle(new ParticleRing.RingData(yaw, pitch, 5, 0.8f, 0.8f, 0.9f,
+                        0.7F, 50f, false, ParticleRing.EnumRingBehavior.GROW), x, y, z, 0, 0, 0
                 );
             }
         }
@@ -157,7 +158,7 @@ public class EntityThrownDoomboltAxe extends AbstractArrow implements IEntity {
         Entity entity = result.getEntity();
         Entity owner = this.getOwner();
         if (entity == owner) return;
-        float damage = (float) ModConfigHandler.COMMON.items.doomboltAxe.attackDamageValue;
+        float damage = ModConfigHandler.COMMON.items.doomboltAxe.attackDamage.get().floatValue();
         if (entity instanceof LivingEntity livingentity && this.level() instanceof ServerLevel serverLevel) {
             damage = EnchantmentHelper.modifyDamage(serverLevel, this.doomboltAxeItem, livingentity, this.damageSources().trident(this, owner == null ? this : owner), damage);
         }

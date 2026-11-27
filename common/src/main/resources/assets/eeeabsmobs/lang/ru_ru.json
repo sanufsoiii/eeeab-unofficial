@@ -278,6 +278,8 @@
   "item.eeeabsmobs.remove_mob.tip_1": "Щелкните ЛКМ, чтобы удалить 'EEEAB's Mobs' моба/сущность",
   "item.eeeabsmobs.remove_mob.tip_2": "Щелкните ПКМ, чтобы удалить 'EEEAB's Mobs' мобов/сущности на территории 16x16x16",
   "item.eeeabsmobs.skyfall_hammer": "Молот Скайфолла",
+  "item.eeeabsmobs.ghost_warrior_upgrade_smithing_template": "Шаблон улучшения призрачной стали",
+  "item.eeeabsmobs.relicron_upgrade_smithing_template": "Шаблон улучшения Реликрона",
   "item.eeeabsmobs.smithing_template.ghost_warrior.additions_slot_description": "Добавить Слиток призрачной стали",
   "item.eeeabsmobs.smithing_template.ghost_warrior.base_slot_description": "Добавить незеритовую броню",
   "item.eeeabsmobs.smithing_template.ghost_warrior.ingredients": "Слиток призрачной стали",
