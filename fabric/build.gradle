@@ -26,6 +26,7 @@ loom {
 processResources {
 	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 	from(rootProject.file('LICENSE.txt')) { rename { "${it}_${project.mod_id}" } }
+	from(rootProject.file('NOTICE_MODIFICATIONS.txt'))
 }
 
 tasks.named('processResources') {
