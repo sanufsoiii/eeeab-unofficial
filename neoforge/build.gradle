@@ -44,6 +44,7 @@ processResources {
 	from(project(':common').file('src/main/resources/eeeabsmobs.accesswidener'))
 	from(project(':common').file('src/main/resources/eeeabsmobs.mixins.json'))
 	from(rootProject.file('LICENSE.txt')) { rename { "${it}_${project.mod_id}" } }
+	from(rootProject.file('NOTICE_MODIFICATIONS.txt'))
 }
 
 tasks.named('processResources', ProcessResources).configure {
