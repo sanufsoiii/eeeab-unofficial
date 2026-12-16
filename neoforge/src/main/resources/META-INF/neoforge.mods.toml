@@ -1,15 +1,16 @@
 modLoader = "javafml"
 loaderVersion = "[4,)"
 license = "LGPL-3.0"
+issueTrackerURL = "https://github.com/sanufsoiii/eeeab-unofficial/issues"
 
 [[mods]]
 modId = "${mod_id}"
 version = "${mod_version}"
 displayName = "EEEAB's Mobs (Unofficial Architectury Port)"
-displayURL = "https://www.curseforge.com/minecraft/mc-mods/eeeabs-mobs"
+displayURL = "https://github.com/sanufsoiii/eeeab-unofficial"
 logoFile = "banner.png"
-authors = "EEEAB (original author)"
-credits = "Original mod by EEEAB. This is an unofficial port and is not endorsed by the original author."
+authors = "sanufsoiii"
+credits = "EEEAB (original author)"
 description = '''EEEAB's Mobs adds a variety of new mobs, bosses, items and structures.
 
 Unofficial port of EEEAB's Mobs to Architectury API.'''
