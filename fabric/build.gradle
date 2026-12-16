@@ -63,4 +63,5 @@ java {
 
 jar {
 	from("LICENSE.txt") { rename { "${it}_${mod_id}" } }
+	from("NOTICE_MODIFICATIONS.txt")
 }

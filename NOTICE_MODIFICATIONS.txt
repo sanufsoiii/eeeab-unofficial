@@ -1,0 +1,31 @@
+EEEAB's Mobs (Unofficial Port) -- Modification Notice (LGPL-3.0 Section 5)
+==========================================================================
+
+Original Work:
+  EEEAB's Mobs (Forge 1.20.1)
+  Copyright (c) EEEAB
+  Licensed under the GNU Lesser General Public License v3.0 (see LICENSE.txt).
+
+Unofficial Port and Modifications:
+  Modified and ported by sanufsoiii (2026)
+  Corresponding Source Repository: https://github.com/sanufsoiii/eeeab-unofficial
+  Issue Tracker: https://github.com/sanufsoiii/eeeab-unofficial/issues
+
+  Prominent notice of modification per GNU LGPL v3.0 Section 5(a) and GPL v3.0 Section 5(a):
+  This software is a modified derivative of EEEAB's Mobs by EEEAB, ported and updated in 2026
+  to support Fabric, Forge, and NeoForge on Minecraft 1.20 through 1.21.11.
+
+  Summary of modifications:
+  - Ported Forge 1.20.1 codebase to Fabric, Forge, and NeoForge 1.21.1 and 1.21.11,
+    as well as Architectury API multi-loader branches across 1.20 - 1.21.11.
+  - Fixed upstream compilation defects and adapted entity rendering, particles,
+    networking, configuration, data components, registries, and datapacks for newer
+    Minecraft and loader APIs.
+  - Updated mod metadata and manifests to identify this unofficial port and point to
+    its corresponding source repository and issue tracker.
+
+Assets and License:
+  All original textures, sounds, models, animations, and localization files originate from
+  EEEAB's Mobs by EEEAB and are distributed under GNU LGPL-3.0 (see LICENSE.txt).
+  This unofficial port remains licensed under GNU LGPL-3.0 and is not affiliated with or
+  endorsed by EEEAB.
