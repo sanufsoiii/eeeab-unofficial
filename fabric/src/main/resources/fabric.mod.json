@@ -4,19 +4,31 @@
   "version": "${mod_version}",
   "name": "EEEAB's Mobs (Unofficial Architectury Port)",
   "description": "EEEAB's Mobs adds a variety of new mobs, bosses, items and structures.\n\nUnofficial port of EEEAB's Mobs to Architectury API (Fabric).",
-  "authors": [ "EEEAB (original author)" ],
+  "authors": [
+    "sanufsoiii"
+  ],
+  "contributors": [
+    "EEEAB (original author)"
+  ],
   "contact": {
-    "homepage": "https://www.curseforge.com/minecraft/mc-mods/eeeabs-mobs",
-    "sources": "https://github.com/sanufsoiii/eeeab-unofficial"
+    "homepage": "https://github.com/sanufsoiii/eeeab-unofficial",
+    "sources": "https://github.com/sanufsoiii/eeeab-unofficial",
+    "issues": "https://github.com/sanufsoiii/eeeab-unofficial/issues"
   },
   "license": "LGPL-3.0",
   "icon": "banner.png",
   "environment": "*",
   "entrypoints": {
-    "main": [ "com.eeeab.eeeabsmobs.fabric.EEEABMobsFabric" ],
-    "client": [ "com.eeeab.eeeabsmobs.fabric.EEEABMobsFabricClient" ]
+    "main": [
+      "com.eeeab.eeeabsmobs.fabric.EEEABMobsFabric"
+    ],
+    "client": [
+      "com.eeeab.eeeabsmobs.fabric.EEEABMobsFabricClient"
+    ]
   },
-  "mixins": [ "eeeabsmobs.mixins.json" ],
+  "mixins": [
+    "eeeabsmobs.mixins.json"
+  ],
   "accessWidener": "eeeabsmobs.accesswidener",
   "depends": {
     "fabricloader": ">=${loader_version}",
