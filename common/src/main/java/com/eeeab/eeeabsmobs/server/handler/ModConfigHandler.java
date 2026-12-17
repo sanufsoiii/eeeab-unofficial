@@ -70,6 +70,10 @@ public final class ModConfigHandler {
         CLIENT = new Client(CLIENT_BUILDER);
         loadAndSave(COMMON_BUILDER, "eeeabsmobs-common.json");
         loadAndSave(CLIENT_BUILDER, "eeeabsmobs-client.json");
+        com.eeeab.eeeabsmobs.server.util.TranslateUtils.SHOW_ITEM_CD = COMMON.others.enableShowItemCD.get();
+        COMMON.items.busterGauntlet.syncValues();
+        COMMON.items.chainsword.syncValues();
+        COMMON.items.doomboltAxe.syncValues();
     }
 
     private static String getTranslationKey(String key) {
@@ -777,6 +781,11 @@ public final class ModConfigHandler {
 
         public double attackDamageValue;
         public double attackSpeedValue;
+
+        public void syncValues() {
+            this.attackDamageValue = this.attackDamage.get();
+            this.attackSpeedValue = this.attackSpeed.get();
+        }
     }
 
     /* ↓↓↓ 客户端配置 ↓↓↓ */

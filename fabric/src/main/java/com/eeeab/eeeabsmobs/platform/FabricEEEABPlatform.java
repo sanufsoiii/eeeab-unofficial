@@ -1,35 +1,28 @@
 package com.eeeab.eeeabsmobs.platform;
 
 import com.eeeab.eeeabsmobs.EEEABMobs;
-import com.eeeab.eeeabsmobs.client.render.BossBarTexReloadListener;
-import com.eeeab.eeeabsmobs.client.render.util.ModArmorStackRenderProperties;
 import com.eeeab.eeeabsmobs.server.capability.*;
 import com.eeeab.eeeabsmobs.server.handler.CapabilityHandler;
-import com.eeeab.eeeabsmobs.server.handler.ClientEventHandler;
 import com.eeeab.eeeabsmobs.server.init.AttributeInit;
 import com.eeeab.eeeabsmobs.server.init.ItemInit;
 import com.eeeab.eeeabsmobs.server.init.PotionInit;
 import com.eeeab.eeeabsmobs.server.util.ModResourceKey;
 import com.google.common.collect.ImmutableMap;
-import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.serialization.Codec;
+import net.fabricmc.api.EnvType;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentTarget;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
-import net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer;
-import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
 import net.fabricmc.fabric.api.registry.FabricBrewingRecipeRegistryBuilder;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.fabricmc.fabric.api.registry.StrippableBlockRegistry;
-import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
-import net.minecraft.client.Minecraft;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.packs.PackType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -41,7 +34,6 @@ import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.GenerationStep;
-import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 import java.lang.reflect.Field;
@@ -72,6 +64,10 @@ public class FabricEEEABPlatform implements EEEABPlatform {
     };
 
     private static final EEEABNetwork NETWORK = new FabricEEEABNetwork();
+
+    private static boolean isClient() {
+        return FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT;
+    }
 
     private static <T extends NbtCapability> AttachmentType<T> registerAttachment(String name, Supplier<T> initializer, Supplier<T> forCodec) {
         Codec<T> codec = CompoundTag.CODEC.xmap(nbt -> {
@@ -170,28 +166,17 @@ public class FabricEEEABPlatform implements EEEABPlatform {
 
     @Override
     public void registerItemRenderers() {
-        ModArmorStackRenderProperties armorRenderer = new ModArmorStackRenderProperties();
-        ArmorRenderer.register(armorRenderer,
-                ItemInit.GHOST_WARRIOR_HELMET.get(), ItemInit.GHOST_WARRIOR_CHESTPLATE.get(),
-                ItemInit.GHOST_WARRIOR_LEGGINGS.get(), ItemInit.GHOST_WARRIOR_BOOTS.get());
+        if (isClient()) FabricEEEABClientPlatform.registerItemRenderers();
     }
 
     @Override
     public void registerWorldRender() {
-        WorldRenderEvents.AFTER_ENTITIES.register(context -> {
-            PoseStack poseStack = context.matrices();
-            poseStack.pushPose();
-            Vec3 camera = context.worldState().cameraRenderState.pos;
-            poseStack.translate(-camera.x, -camera.y, -camera.z);
-            ClientEventHandler.renderWorld(Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false), poseStack, Minecraft.getInstance().renderBuffers().bufferSource());
-            poseStack.popPose();
-        });
+        if (isClient()) FabricEEEABClientPlatform.registerWorldRender();
     }
 
     @Override
     public void registerClientReloadListener() {
-        ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloader(
-                Identifier.fromNamespaceAndPath(EEEABMobs.MOD_ID, "boss_bar_textures"), new BossBarTexReloadListener());
+        if (isClient()) FabricEEEABClientPlatform.registerClientReloadListener();
     }
 
     @Override

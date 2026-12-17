@@ -62,4 +62,9 @@ public class RenderSlidingDoor implements BlockEntityRenderer<EntitySlidingDoorB
             poseStack.popPose();
         }
     }
+
+    @Override
+    public boolean shouldRenderOffScreen() {
+        return true;
+    }
 }

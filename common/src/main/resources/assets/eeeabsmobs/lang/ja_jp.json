@@ -278,6 +278,8 @@
   "item.eeeabsmobs.remove_mob.tip_1": "左クリックで EEEAB's Mobs の モブ/エンティティ を消します",
   "item.eeeabsmobs.remove_mob.tip_2": "右クリックで 16x16x16の EEEAB's Mobs の モブ/エンティティ を消します   ",
   "item.eeeabsmobs.skyfall_hammer": "スカイフォールハンマー",
+  "item.eeeabsmobs.ghost_warrior_upgrade_smithing_template": "霊鋼強化の鍛冶型",
+  "item.eeeabsmobs.relicron_upgrade_smithing_template": "レリクロン強化の鍛冶型",
   "item.eeeabsmobs.smithing_template.ghost_warrior.additions_slot_description": "霊鋼インゴットを置いてください",
   "item.eeeabsmobs.smithing_template.ghost_warrior.base_slot_description": "ネザライト製の防具を置いてください",
   "item.eeeabsmobs.smithing_template.ghost_warrior.ingredients": "霊鋼インゴット",

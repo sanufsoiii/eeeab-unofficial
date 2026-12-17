@@ -27,6 +27,7 @@ public abstract class BossHealthOverlayMixin {
 
     @Inject(method = "drawBar(Lnet/minecraft/client/gui/GuiGraphics;IILnet/minecraft/world/BossEvent;)V", at = @At("HEAD"), cancellable = true)
     private void eeeabmobs$drawBar(GuiGraphics guiGraphics, int x, int y, BossEvent bossEvent, CallbackInfo ci) {
+        if (!com.eeeab.eeeabsmobs.server.handler.ModConfigHandler.CLIENT.enableCustomBossBars.get()) return;
         Identifier entityId = ClientProxy.BOSS_BAR_REGISTRY_NAMES.get(bossEvent.getId());
         if (entityId != null) {
             BossBarConfig config = BossBarRegistry.getBarForEntity(entityId);

@@ -294,6 +294,8 @@
   "item.eeeabsmobs.remove_mob.tip_1": "左键移除EEEAB的生物模组的生物或实体",
   "item.eeeabsmobs.remove_mob.tip_2": "右键移除自身范围16×16×16的EEEAB模组生物或实体",
   "item.eeeabsmobs.skyfall_hammer": "坠天重锤",
+  "item.eeeabsmobs.ghost_warrior_upgrade_smithing_template": "幽冥武士升级锻造模板",
+  "item.eeeabsmobs.relicron_upgrade_smithing_template": "遗迹机兵升级锻造模板",
   "item.eeeabsmobs.smithing_template.ghost_warrior.additions_slot_description": "放入幽冥钢锭",
   "item.eeeabsmobs.smithing_template.ghost_warrior.base_slot_description": "放入下界合金盔甲",
   "item.eeeabsmobs.smithing_template.ghost_warrior.ingredients": "幽冥钢锭",

@@ -114,6 +114,77 @@ public final class ServerEventHandler {
         });
     }
 
+    private static volatile java.lang.reflect.Field mobGoalSelectorField;
+    private static volatile java.lang.reflect.Field mobTargetSelectorField;
+    private static volatile boolean mobSelectorFieldsResolved = false;
+
+    private static void resolveMobSelectorFields() {
+        if (mobSelectorFieldsResolved) return;
+        java.lang.reflect.Field first = null;
+        java.lang.reflect.Field second = null;
+        for (java.lang.reflect.Field f : net.minecraft.world.entity.Mob.class.getDeclaredFields()) {
+            if (GoalSelector.class.isAssignableFrom(f.getType())) {
+                f.setAccessible(true);
+                if (first == null) first = f;
+                else {
+                    second = f;
+                    break;
+                }
+            }
+        }
+        mobGoalSelectorField = first;
+        mobTargetSelectorField = second;
+        mobSelectorFieldsResolved = true;
+    }
+
+    private static GoalSelector getGoalSelector(net.minecraft.world.entity.Mob mob) {
+        if (mob instanceof MobAccessor accessor) {
+            return accessor.eeeabmobs$getGoalSelector();
+        }
+        resolveMobSelectorFields();
+        try {
+            return mobGoalSelectorField != null ? (GoalSelector) mobGoalSelectorField.get(mob) : null;
+        } catch (IllegalAccessException e) {
+            return null;
+        }
+    }
+
+    private static GoalSelector getTargetSelector(net.minecraft.world.entity.Mob mob) {
+        if (mob instanceof MobAccessor accessor) {
+            return accessor.eeeabmobs$getTargetSelector();
+        }
+        resolveMobSelectorFields();
+        try {
+            return mobTargetSelectorField != null ? (GoalSelector) mobTargetSelectorField.get(mob) : null;
+        } catch (IllegalAccessException e) {
+            return null;
+        }
+    }
+
+    public static void onItemAttributeModifier(ItemStack itemStack) {
+        if (itemStack == null || itemStack.isEmpty()) return;
+        if (itemStack.getItem() instanceof IUnbreakableItem unbreakableItem) {
+            boolean hasUnbreakable = itemStack.has(net.minecraft.core.component.DataComponents.UNBREAKABLE);
+            net.minecraft.world.item.component.CustomData customData =
+                    itemStack.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA,
+                            net.minecraft.world.item.component.CustomData.EMPTY);
+            boolean hasCodeAddFlag = customData.copyTag().contains("CodeAddFlag");
+            if (!unbreakableItem.canBreakItem()) {
+                if (!hasUnbreakable) {
+                    itemStack.set(net.minecraft.core.component.DataComponents.UNBREAKABLE, net.minecraft.util.Unit.INSTANCE);
+                    net.minecraft.world.item.component.CustomData.update(
+                            net.minecraft.core.component.DataComponents.CUSTOM_DATA,
+                            itemStack, tag -> tag.putBoolean("CodeAddFlag", true));
+                }
+            } else if (hasUnbreakable && hasCodeAddFlag) {
+                itemStack.remove(net.minecraft.core.component.DataComponents.UNBREAKABLE);
+                net.minecraft.world.item.component.CustomData.update(
+                        net.minecraft.core.component.DataComponents.CUSTOM_DATA,
+                        itemStack, tag -> tag.remove("CodeAddFlag"));
+            }
+        }
+    }
+
     public static void onJoinWorld(Entity entity) {
         if (entity instanceof Player) {
             AbilityCapability.IAbilityCapability capability = AbilityHandler.INSTANCE.getAbilityCapability((LivingEntity) entity);
@@ -122,24 +193,27 @@ public final class ServerEventHandler {
 
         if (entity.level().isClientSide()) return;
 
-        // Mob#goalSelector/#targetSelector are protected-final in vanilla; NeoForge widens them to public via
-        // its access-transformer file, Fabric has no equivalent applied here, so a @Accessor mixin
-        // (com.eeeab.mixin.MobAccessor) stands in for that AT - see its javadoc for why.
         if (entity instanceof AbstractSkeleton abstractSkeleton) {
-            ((MobAccessor) abstractSkeleton).eeeabmobs$getTargetSelector().addGoal(4, new NearestAttackableTargetGoal<>(abstractSkeleton, EntityAbsImmortal.class, 0, true, false, null));
+            GoalSelector selector = getTargetSelector(abstractSkeleton);
+            if (selector != null) selector.addGoal(4, new NearestAttackableTargetGoal<>(abstractSkeleton, EntityAbsImmortal.class, 0, true, false, null));
         }
         if (entity instanceof Zombie zombie && !(zombie instanceof ZombifiedPiglin)) {
-            GoalSelector zombieTargetSelector = ((MobAccessor) zombie).eeeabmobs$getTargetSelector();
-            zombieTargetSelector.addGoal(4, new NearestAttackableTargetGoal<>(zombie, EntityAbsImmortal.class, 0, true, false, null));
-            zombieTargetSelector.addGoal(4, new NearestAttackableTargetGoal<>(zombie, EntityAbsCorpse.class, 0, true, false, null));
+            GoalSelector zombieTargetSelector = getTargetSelector(zombie);
+            if (zombieTargetSelector != null) {
+                zombieTargetSelector.addGoal(4, new NearestAttackableTargetGoal<>(zombie, EntityAbsImmortal.class, 0, true, false, null));
+                zombieTargetSelector.addGoal(4, new NearestAttackableTargetGoal<>(zombie, EntityAbsCorpse.class, 0, true, false, null));
+            }
         }
         if (entity instanceof AbstractVillager villager) {
-            GoalSelector villagerGoalSelector = ((MobAccessor) villager).eeeabmobs$getGoalSelector();
-            villagerGoalSelector.addGoal(3, new AvoidEntityGoal<>(villager, EntityAbsImmortal.class, 6.0F, 1.0D, 1.2D));
-            villagerGoalSelector.addGoal(3, new AvoidEntityGoal<>(villager, EntityAbsCorpse.class, 6.0F, 1.0D, 1.2D));
+            GoalSelector villagerGoalSelector = getGoalSelector(villager);
+            if (villagerGoalSelector != null) {
+                villagerGoalSelector.addGoal(3, new AvoidEntityGoal<>(villager, EntityAbsImmortal.class, 6.0F, 1.0D, 1.2D));
+                villagerGoalSelector.addGoal(3, new AvoidEntityGoal<>(villager, EntityAbsCorpse.class, 6.0F, 1.0D, 1.2D));
+            }
         }
         if (entity instanceof Raider raider && !(raider instanceof SpellcasterIllager)) {
-            ((MobAccessor) raider).eeeabmobs$getGoalSelector().addGoal(5, new NearestAttackableTargetGoal<>(raider, EntityAbsImmortal.class, 5, true, false, null));
+            GoalSelector selector = getGoalSelector(raider);
+            if (selector != null) selector.addGoal(5, new NearestAttackableTargetGoal<>(raider, EntityAbsImmortal.class, 5, true, false, null));
         }
     }
 

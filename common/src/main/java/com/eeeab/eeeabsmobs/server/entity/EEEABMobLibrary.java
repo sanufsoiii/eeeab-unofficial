@@ -113,7 +113,15 @@ public abstract class EEEABMobLibrary extends EEEABMobEntity implements Animated
         return this.animationState;
     }
 
-    // writeSpawnData/readSpawnData (IEntityWithComplexSpawn) removed - see the class javadoc above.
+    @Override
+    public void startSeenByPlayer(net.minecraft.server.level.ServerPlayer player) {
+        super.startSeenByPlayer(player);
+        int index = org.apache.commons.lang3.ArrayUtils.indexOf(this.getAnimations(), this.getAnimation());
+        com.eeeab.eeeabsmobs.server.message.ModNetwork.sendToPlayer(
+                player,
+                new com.eeeab.animate.server.message.MessageAnimation(this.getId(), index, this.getAnimationTick(), true)
+        );
+    }
 
     public CooldownManager getCooldownManager() {
         return this.cooldownManager;
