@@ -42,7 +42,7 @@ public class ModItemModels extends BlockEntityWithoutLevelRenderer {
         String item = itemId.getPath();
         ModelManager modelManager = Minecraft.getInstance().getModelManager();
         ModelResourceLocation modelInventoryId = ModelResourceLocation.inventory(ResourceLocation.fromNamespaceAndPath(EEEABMobs.MOD_ID, item));
-        ModelResourceLocation modelHandId = com.eeeab.eeeabsmobs.platform.PlatformServices.get().getModelHandId(item);
+        ModelResourceLocation modelHandId = (ModelResourceLocation) com.eeeab.eeeabsmobs.platform.PlatformServices.get().getModelHandId(item);
 
         BakedModel modelInventory = modelManager.getModel(modelInventoryId);
         boolean useHandModel = transformType == ItemDisplayContext.FIRST_PERSON_LEFT_HAND || transformType == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND

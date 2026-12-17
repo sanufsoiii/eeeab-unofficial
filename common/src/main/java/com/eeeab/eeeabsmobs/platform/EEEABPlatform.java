@@ -1,7 +1,6 @@
 package com.eeeab.eeeabsmobs.platform;
 
 import com.eeeab.eeeabsmobs.server.handler.CapabilityHandler;
-import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.Block;
 import org.jetbrains.annotations.Nullable;
@@ -24,7 +23,7 @@ public interface EEEABPlatform {
 
     void initAttributes();
 
-    ModelResourceLocation getModelHandId(String item);
+    Object getModelHandId(String item);
 
     void registerSpecialModels();
 

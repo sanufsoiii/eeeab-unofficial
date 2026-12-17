@@ -1,28 +1,26 @@
 # EEEAB's Mobs — Unofficial Port
 
-Unofficial port of EEEAB's Mobs to Minecraft 1.21.1 for all three mod loaders (this branch).
+Unofficial port of EEEAB's Mobs to Minecraft 1.21.1 (Fabric & NeoForge on this branch; legacy Forge 1.21.1 lives on `stable-1.21.1`).
 
 Original mod: EEEAB's Mobs (Forge 1.20.1), licensed **LGPL-3.0** — this repository
 publishes the port's sources as the license requires.
 
 ## Layout
 
-The MC version is the branch name; each loader is a self-contained Gradle project in its own folder:
+The MC version is the branch name; shared logic lives in `common/` and each loader module lives in its own folder:
 
 ```
+common/      — Shared Architectury code and resources
 fabric/      — Fabric build
-forge/       — Forge build
 neoforge/    — NeoForge build
 ```
 
-Build any one of them independently, e.g.:
+Build both loaders from the root:
 
 ```
-cd neoforge
-./gradlew build
+./gradlew :common:build
+./gradlew :fabric:distJar :neoforge:distJar
 ```
-
-Per-loader porting notes are in each project's `PORT.md`.
 
 ## Modification Notice (LGPL-3.0 Section 5)
 

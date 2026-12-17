@@ -3,15 +3,17 @@
   "minVersion": "0.8",
   "package": "com.eeeab.mixin",
   "compatibilityLevel": "JAVA_17",
-  "refmap": "eeeabsmobs.refmap.json",
   "mixins": [
     "MobMixin",
     "LivingEntityHandlerMixin",
     "ProjectileHandlerMixin",
+    "BlockItemHandlerMixin",
+    "ItemStackHandlerMixin",
     "MobAccessor"
   ],
   "client": [
-    "BossHealthOverlayMixin"
+    "BossHealthOverlayMixin",
+    "CameraShakeMixin"
   ],
   "injectors": {
     "defaultRequire": 1

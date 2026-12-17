@@ -70,6 +70,7 @@ public final class ModConfigHandler {
         CLIENT = new Client(CLIENT_BUILDER);
         loadAndSave(COMMON_BUILDER, "eeeabsmobs-common.json");
         loadAndSave(CLIENT_BUILDER, "eeeabsmobs-client.json");
+        com.eeeab.eeeabsmobs.server.util.TranslateUtils.SHOW_ITEM_CD = COMMON.others.enableShowItemCD.get();
     }
 
     private static String getTranslationKey(String key) {

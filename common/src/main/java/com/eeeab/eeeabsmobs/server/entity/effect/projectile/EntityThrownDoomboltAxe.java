@@ -109,8 +109,8 @@ public class EntityThrownDoomboltAxe extends AbstractArrow implements IEntity {
                 Vec3 dir = motion.normalize();
                 float yaw = (float) Math.atan2(dir.x, dir.z);
                 float pitch = (float) -Math.asin(dir.y);
-                this.level().addParticle(new ParticleRing.RingData(yaw, pitch, 5, 0.8f, 0.8f, 0.9f,
-                        0.7F, 50f, false, ParticleRing.EnumRingBehavior.GROW), x, y, z, 0, 0, 0
+                this.level().addParticle(new ParticleRing.RingData(yaw, pitch, 4, 0.8f, 0.8f, 0.9f,
+                        0.5F, 50f, false, ParticleRing.EnumRingBehavior.GROW), x, y, z, 0, 0, 0
                 );
             }
         }

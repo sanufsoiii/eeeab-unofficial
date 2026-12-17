@@ -31,10 +31,10 @@
   ],
   "accessWidener": "eeeabsmobs.accesswidener",
   "depends": {
-    "fabricloader": ">=${loader_version}",
+    "fabricloader": ">=0.16.0",
     "minecraft": "1.21.1",
     "java": ">=21",
     "fabric-api": "*",
-    "architectury": ">=13.0.11"
+    "architectury": ">=13.0.1"
   }
 }
